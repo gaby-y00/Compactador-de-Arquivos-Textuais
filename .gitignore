@@ -1,0 +1,4 @@
+﻿*.exe
+*.o
+dicionario.txt
+saida_compactada.txt
