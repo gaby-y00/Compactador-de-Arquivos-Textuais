@@ -5,21 +5,20 @@
 #include <algorithm>
 #include <cctype>
 
-using namespace std;
 
 // 1. Struct exigida pelo desafio
 struct PalavraFreq {
-    string palavra;
+    std::string palavra;
     int frequencia;
 };
 
 // Função auxiliar: deixa tudo minúsculo e remove pontuações da palavra
-string limparPalavra(const string& bruto) {
-    string limpa = "";
+std::string limparPalavra(const std::string& bruto) {
+   std::string limpa = "";
     for (char c : bruto) {
         // Mantém apenas letras e números (ignora , . ; : ! ? etc.)
-        if (isalnum(static_cast<unsigned char>(c))) {
-            limpa += tolower(static_cast<unsigned char>(c));
+        if (std::isalnum(static_cast<unsigned char>(c))) {
+            limpa += std::tolower(static_cast<unsigned char>(c));
         }
     }
     return limpa;
@@ -31,18 +30,18 @@ bool compararFrequencia(const PalavraFreq& a, const PalavraFreq& b) {
 }
 
 int main() {
-    ifstream arquivoEntrada("entrada.txt");
+    std::ifstream arquivoEntrada("entrada.txt");
     if (!arquivoEntrada.is_open()) {
-        cerr << "Erro ao abrir entrada.txt!" << endl;
+        std::cerr << "Erro ao abrir entrada.txt!" << std::endl;
         return 1;
     }
 
-    vector<PalavraFreq> listaPalavras;
-    string token;
+    std::vector<PalavraFreq> listaPalavras;
+    std::string token;
 
     // 2. Leitura e contagem de frequência
     while (arquivoEntrada >> token) {
-        string palavraLimpa = limparPalavra(token);
+        std::string palavraLimpa = limparPalavra(token);
         
         // Se o token era apenas pontuação (ex: "-"), ignora
         if (palavraLimpa.empty()) continue;
@@ -65,15 +64,15 @@ int main() {
     arquivoEntrada.close();
 
     // 3. Ordenar da mais frequente para a menos frequente
-    sort(listaPalavras.begin(), listaPalavras.end(), compararFrequencia);
+    std::sort(listaPalavras.begin(), listaPalavras.end(), compararFrequencia);
 
     // 4. Gerar o arquivo dicionario.txt (Top 10 palavras)
-    ofstream arquivoDicionario("dicionario.txt");
-    int limite = min(10, (int)listaPalavras.size()); // Garante que não estoura se houver menos de 10 palavras
+    std::ofstream arquivoDicionario("dicionario.txt");
+    int limite = std::min(10, (int)listaPalavras.size()); // Garante que não estoura se houver menos de 10 palavras
 
     for (int i = 0; i < limite; i++) {
         // Formata o código como d00, d01, ..., d09
-        string codigo = "d0" + to_string(i); 
+        std::string codigo = "d0" + std::to_string(i); 
         arquivoDicionario << codigo << " " << listaPalavras[i].palavra << "\n";
     }
     arquivoDicionario.close();
@@ -83,6 +82,6 @@ int main() {
     // verifique se a versão limpa dela está entre as 10 primeiras do vetor `listaPalavras`.
     // Se estiver, grave o código (ex: "d00") mantendo a pontuação original do final da palavra!
 
-    cout << "Contagem e dicionario gerados com sucesso!" << endl;
+    std::cout << "Contagem e dicionario gerados com sucesso!" << std::endl;
     return 0;
 }
